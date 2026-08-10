@@ -16,7 +16,7 @@ function geminiApiFetch() {
     const response = UrlFetchApp.fetch(url, options);
     const statusCode = response.getResponseCode();
 
-    if (statusCode !== 200) {
+    if (statusCode >299 || statusCode < 200) {
         console.log('リクエスト失敗: ' + statusCode);
         return;
     }

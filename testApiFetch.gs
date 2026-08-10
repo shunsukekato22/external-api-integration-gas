@@ -2,7 +2,7 @@ function testApiFetch() {
   const response = UrlFetchApp.fetch('https://jsonplaceholder.typicode.com/todos/1');
   const statusCode = response.getResponseCode();
 
-  if (statusCode !== 200) {
+  if (statusCode >299 || statusCode < 200) {
     console.log('リクエスト失敗: ' + statusCode); // 本番ではMailAppに差し替える
     return;
   }
