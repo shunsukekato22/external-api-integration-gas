@@ -1,9 +1,8 @@
 function testWeatherFetch() {
-  const response = UrlFetchApp.fetch('https://api.open-meteo.com/v1/forecast?latitude=38.24&longitude=140.36&current_weather=true');
-  const statusCode = response.getResponseCode();
+  const response = fetchWithRetry('https://api.open-meteo.com/v1/forecast?latitude=38.24&longitude=140.36&current_weather=true');
 
-  if (statusCode >299 || statusCode < 200) {
-    console.log('リクエスト失敗: ' + statusCode); // 本番ではMailAppに差し替える
+  if (response === undefined) {
+    console.log('リトライしても失敗しました');
     return;
   }
 

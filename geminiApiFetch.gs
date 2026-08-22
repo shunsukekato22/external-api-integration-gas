@@ -1,7 +1,8 @@
 function geminiApiFetch() {
     const temperature = testWeatherFetch(); 
     
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent';
+    const model = PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL');
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     const apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
 
 
@@ -13,12 +14,11 @@ function geminiApiFetch() {
         muteHttpExceptions: true
     };
 
-    const response = UrlFetchApp.fetch(url, options);
-    const statusCode = response.getResponseCode();
+    const response = fetchWithRetry(url, options);
 
-    if (statusCode >299 || statusCode < 200) {
-        console.log('リクエスト失敗: ' + statusCode);
-        return;
+    if (response === undefined) {
+    console.log('リトライしても失敗しました');
+    return;
     }
 
     
