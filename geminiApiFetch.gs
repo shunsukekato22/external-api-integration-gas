@@ -26,7 +26,7 @@ function geminiApiFetch() {
     const text = data.candidates[0].content.parts[0].text;
 
     console.log(text); // ← 追加：中身が正しく取れているか確認する
-
+    return text;
 }
 
 

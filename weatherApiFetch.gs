@@ -10,7 +10,7 @@ function testWeatherFetch() {
   const data = JSON.parse(contentText);
   console.log(data); // ← 追加：中身が正しく取れているか確認する
   console.log(data.current_weather.temperature);
-    return data.current_weather.temperature;
+  return data.current_weather.temperature;
 
 }
 
