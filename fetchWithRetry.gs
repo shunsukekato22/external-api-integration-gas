@@ -10,6 +10,8 @@ function fetchWithRetry(url,options) {
         return response;
     }
 
+    console.log(`失敗: ステータス ${statusCode} / ${response.getContentText()}`);
+
     if(statusCode >= 500 &&  statusCode <= 599 || statusCode === 429){// 4 リトライすべき失敗（500番台 または 429）なら、
 
       Utilities.sleep(1000);//    少し待ってから、次の周回（i+1回目）へ進む
