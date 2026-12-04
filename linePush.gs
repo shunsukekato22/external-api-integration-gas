@@ -1,7 +1,6 @@
 function linePush(userId,text){
 
     const accessToken = PropertiesService.getScriptProperties().getProperty('LINE_CHANNEL_ACCESS_TOKEN');
-
     const url = 'https://api.line.me/v2/bot/message/push';
 
     const options = {
