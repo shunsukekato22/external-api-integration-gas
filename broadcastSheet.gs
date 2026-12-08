@@ -13,3 +13,8 @@ function onEditSend(e){
     //チェックをはずす
     sheet.getRange('B3').setValue(false);
 }
+
+function setupTrigger(){
+    const ledgerId = PropertiesService.getScriptProperties().getProperty('LEDGER_SHEET_ID');
+    ScriptApp.newTrigger('onEditSend').forSpreadsheet(SpreadsheetApp.openById(ledgerId)).onEdit().create();
+}
